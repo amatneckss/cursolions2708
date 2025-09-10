@@ -1,19 +1,17 @@
 import express, {Express} from 'express'
 import { routes } from './routes/routes';
-import morgan from 'morgan';
-import fs from 'fs'; 
-import path from 'path'; 
+import cors from 'cors';
+import { errorHandling } from './middlewares/error-handling.middlewares';
+import { log } from './middlewares/log.middlewares';
 
 const app: Express = express();
 
-const firelog = fs.createWriteStream(path.join(__dirname, 'storage', 'access.log'), {flags: 'a' });
-
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-app.use(morgan('combined', { stream: firelog }));
-
+app.use(log);
 app.use(routes);  
+app.use(errorHandling);
 
 export { app };
 

@@ -1,3 +1,4 @@
+import { error } from 'console';
 import { Request, Response } from 'express';
 
 class ExampleController
@@ -6,6 +7,11 @@ class ExampleController
             {
                 return res.send('Hello Typescript!')
             }
+
+        testError(req: Request, res: Response)
+        {
+            throw new Error('Teste de erro.');
+        }
     }
 
 export { ExampleController };
