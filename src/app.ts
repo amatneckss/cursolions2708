@@ -3,6 +3,13 @@ import { routes } from './routes/routes';
 import morgan from 'morgan';
 import fs from 'fs'; 
 import path from 'path'; 
+import { database } from './database/database';
+
+(async () => {
+    console.log(await database.query('select now() as data_atual', []));
+})();
+
+
 
 const app: Express = express();
 
